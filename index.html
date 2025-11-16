@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinpoint Collection Viewer</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>📁 Pinpoint Collection Viewer</h1>
+      <p class="subtitle">Collection ID: 092314e384a58618</p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <div class="control-group">
+          <label for="dataSource">Data Source:</label>
+          <select id="dataSource">
+            <option value="manual">Manual JSON Input</option>
+            <option value="file">Upload JSON File</option>
+            <option value="api">API Request (Requires Auth)</option>
+          </select>
+        </div>
+
+        <div id="manualInput" class="input-section">
+          <label for="jsonInput">Paste JSON Data:</label>
+          <textarea id="jsonInput" placeholder='{"documents": [{"id": "1", "title": "Document Title", "content": "..."}]}'></textarea>
+          <button id="parseBtn">Parse Data</button>
+        </div>
+
+        <div id="fileInput" class="input-section" style="display: none;">
+          <label for="fileUpload">Upload JSON File:</label>
+          <input type="file" id="fileUpload" accept=".json">
+        </div>
+
+        <div id="apiInput" class="input-section" style="display: none;">
+          <div class="warning">
+            ⚠️ Google Pinpoint requires authentication. This will attempt a direct API call.
+          </div>
+          <label for="apiUrl">API Endpoint:</label>
+          <input type="text" id="apiUrl" value="https://journaliststudio.google.com/pinpoint/search?collection=092314e384a58618" />
+          <button id="fetchBtn">Fetch Data</button>
+        </div>
+      </section>
+
+      <section class="stats" id="stats" style="display: none;">
+        <div class="stat-card">
+          <h3>Total Documents</h3>
+          <p id="totalDocs">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Parsed Items</h3>
+          <p id="parsedItems">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Data Size</h3>
+          <p id="dataSize">0 KB</p>
+        </div>
+      </section>
+
+      <section class="filters" id="filters" style="display: none;">
+        <input type="text" id="searchInput" placeholder="🔍 Search documents...">
+        <button id="exportBtn">📥 Export Results</button>
+      </section>
+
+      <section class="results" id="results">
+        <div class="placeholder">
+          <p>👆 Select a data source above to get started</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with TypeScript • Deployed on GitHub Pages</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
